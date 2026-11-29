@@ -1,0 +1,401 @@
+/*
+ * JellyThorn's look for jellyfin-web, inspired by the Jelly5 PS5 client
+ * (github.com/02dnot/Jelly5; written from scratch, no code from it): near-black
+ * page, Inter, frosted "liquid glass" pills and panels with a lit rim, rounded
+ * posters that grow on focus, and an ambient backdrop from the focused title.
+ * Everything is scoped to html.jelly5-thor (set by jelly5.js).
+ *
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@font-face { font-family: 'Inter'; font-weight: 400; src: url('/native/Inter-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 500; src: url('/native/Inter-Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 600; src: url('/native/Inter-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 700; src: url('/native/Inter-Bold.ttf') format('truetype'); }
+
+html.jelly5-thor {
+    --j5-bg: #07070a;
+    --j5-text: #f5f5f7;
+    --j5-text2: rgba(235, 235, 245, 0.68);
+    --j5-text3: rgba(235, 235, 245, 0.42);
+    --j5-accent: #00a4dc;
+    --j5-glass: rgba(12, 12, 18, 0.30);
+    --j5-glass-solid: rgba(28, 28, 34, 0.86);
+    --j5-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0) 70%);
+    --j5-rim: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+    --j5-rim-lit: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.30);
+    --j5-radius: 14px;
+    --j5-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    background: var(--j5-bg) !important;
+    color: var(--j5-text);
+}
+
+/* TV layout is built for a 1920-wide TV browser; the Thor's WebView is ~830 CSS px
+   wide, so bring text and spacing back to a sensible size. */
+html.jelly5-thor.layout-tv {
+    font-size: 82%;
+}
+
+html.jelly5-thor body,
+html.jelly5-thor button,
+html.jelly5-thor input,
+html.jelly5-thor select,
+html.jelly5-thor textarea,
+html.jelly5-thor .emby-button,
+html.jelly5-thor .emby-tab-button {
+    font-family: 'Inter', system-ui, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+html.jelly5-thor body,
+html.jelly5-thor .backgroundContainer,
+html.jelly5-thor .page,
+html.jelly5-thor .mainAnimatedPage,
+html.jelly5-thor .skinBody {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* ---- Ambient backdrop ---- */
+#jelly5Ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+        radial-gradient(120% 90% at 50% 0%, rgba(40, 44, 60, 0.55), rgba(7, 7, 10, 0) 70%),
+        var(--j5-bg);
+}
+#jelly5Ambient > div {
+    position: absolute;
+    inset: -12%;
+    background-size: cover;
+    background-position: center;
+    filter: blur(60px) saturate(1.35);
+    opacity: 0;
+    transition: opacity 700ms ease;
+}
+#jelly5Ambient > div.on { opacity: 0.42; }
+#jelly5Ambient::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 7, 10, 0.15) 0%, rgba(7, 7, 10, 0.55) 55%, rgba(7, 7, 10, 0.85) 100%);
+}
+/* jellyfin-web's own backdrops (detail pages, if enabled) sit above it, darkened */
+html.jelly5-thor .backdropContainer { z-index: 0; }
+html.jelly5-thor .backdropImage { filter: brightness(0.62) saturate(1.1); }
+
+/* ---- Text ---- */
+html.jelly5-thor .sectionTitle,
+html.jelly5-thor .pageTitle,
+html.jelly5-thor h1, html.jelly5-thor h2, html.jelly5-thor h3 {
+    color: var(--j5-text);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+html.jelly5-thor .secondaryText,
+html.jelly5-thor .fieldDescription,
+html.jelly5-thor .itemMiscInfo,
+html.jelly5-thor .cardText-secondary {
+    color: var(--j5-text2) !important;
+}
+
+/* ---- Header: transparent bar, centred glass tab pill, clock on the right ---- */
+html.jelly5-thor .skinHeader,
+html.jelly5-thor .skinHeader.semiTransparent,
+html.jelly5-thor .skinHeader-withBackground {
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+html.jelly5-thor .headerTabs,
+html.jelly5-thor .sectionTabs {
+    display: flex !important;
+    justify-content: center;
+    width: 100% !important;
+}
+html.jelly5-thor .emby-tabs-slider {
+    display: inline-flex;
+    gap: 2px;
+    padding: 5px;
+    margin: 0.4em auto;
+    border-radius: 999px;
+    background: var(--j5-sheen), var(--j5-glass);
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    box-shadow: var(--j5-rim), 0 14px 40px rgba(0, 0, 0, 0.38);
+}
+html.jelly5-thor .emby-tab-button {
+    padding: 0.55em 1.25em !important;
+    border-radius: 999px !important;
+    color: var(--j5-text2) !important;
+    font-weight: 600 !important;
+    transition: background 160ms var(--j5-ease), color 160ms var(--j5-ease) !important;
+}
+html.jelly5-thor .emby-tab-button-active {
+    color: var(--j5-text) !important;
+    background: var(--j5-sheen), rgba(255, 255, 255, 0.16) !important;
+    box-shadow: var(--j5-rim);
+}
+html.jelly5-thor .emby-tab-button.show-focus:focus,
+html.jelly5-thor .emby-tab-button:focus {
+    transform: none !important;
+    color: #fff !important;
+    background: var(--j5-sheen), rgba(255, 255, 255, 0.30) !important;
+    box-shadow: var(--j5-rim-lit);
+}
+html.jelly5-thor .emby-tab-button-selection-bar,
+html.jelly5-thor .emby-tabs-selection-bar {
+    display: none !important;
+}
+html.jelly5-thor .jelly5Clock {
+    align-self: center;
+    margin: 0 0.6em;
+    font-weight: 600;
+    font-size: 1.05em;
+    color: var(--j5-text2);
+    font-variant-numeric: tabular-nums;
+}
+html.jelly5-thor .headerButton {
+    border-radius: 999px;
+}
+html.jelly5-thor .headerButton:focus,
+html.jelly5-thor .headerButton.show-focus:focus {
+    transform: none !important;
+    background: var(--j5-sheen), rgba(255, 255, 255, 0.22) !important;
+    box-shadow: var(--j5-rim-lit);
+}
+
+/* ---- Cards: rounded art, the title under it, a lift with a lit rim on focus ---- */
+html.jelly5-thor .cardBox,
+html.jelly5-thor .card.show-focus:not(.show-animation) .cardBox,
+html.jelly5-thor .card.show-focus:not(.show-animation) .cardBox.visualCardBox {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: transform 200ms var(--j5-ease) !important;
+}
+html.jelly5-thor .cardScalable,
+html.jelly5-thor .cardImageContainer,
+html.jelly5-thor .cardContent,
+html.jelly5-thor .cardPadder,
+html.jelly5-thor .cardOverlayContainer {
+    border-radius: var(--j5-radius) !important;
+}
+html.jelly5-thor .cardScalable {
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    transition: box-shadow 200ms var(--j5-ease);
+}
+/* No focus frame (jellyfin-web draws a blue one on the art): the highlighted tile grows instead */
+html.jelly5-thor .card,
+html.jelly5-thor .card:focus,
+html.jelly5-thor .card .cardBox,
+html.jelly5-thor .card:focus .cardBox,
+html.jelly5-thor .card .cardScalable,
+html.jelly5-thor .card:focus .cardScalable,
+html.jelly5-thor .card.show-focus:not(.show-animation):focus .cardBox,
+html.jelly5-thor .card.show-focus:not(.show-animation):focus .cardBox.visualCardBox,
+html.jelly5-thor .card.show-focus:not(.show-animation):focus .cardBox:not(.visualCardBox) .cardScalable {
+    border: 0 !important;
+    border-color: transparent !important;
+    outline: none !important;
+}
+html.jelly5-thor .card .cardScalable {
+    transition: box-shadow 220ms var(--j5-ease), filter 220ms var(--j5-ease) !important;
+}
+/*
+ * The card is a <button>, and Chromium clips a button's content to its box, so the whole card grows
+ * (art and title together) rather than the art growing out of it.
+ */
+html.jelly5-thor .card {
+    transition: transform 200ms var(--j5-ease) !important;
+}
+html.jelly5-thor .card:focus {
+    transform: translateY(-0.25em) scale(1.12) !important;
+}
+html.jelly5-thor .card > .cardBox,
+html.jelly5-thor .card:focus > .cardBox,
+html.jelly5-thor .card.show-animation:focus > .cardBox {
+    transform: none !important;
+}
+/* a shadow narrower than the art, so the card's edge never cuts it */
+html.jelly5-thor .card:focus .cardScalable {
+    box-shadow: 0 14px 22px -10px rgba(0, 0, 0, 0.75) !important;
+    filter: brightness(1.08) saturate(1.06);
+}
+html.jelly5-thor .card:focus .cardFooter,
+html.jelly5-thor .card:focus .cardFooter * {
+    color: var(--j5-text) !important;
+}
+/* room in each row for the grown tile */
+html.jelly5-thor .padded-top-focusscale {
+    padding-top: 1.6em !important;
+    margin-top: -1.6em !important;
+}
+html.jelly5-thor .padded-bottom-focusscale {
+    padding-bottom: 1.6em !important;
+    margin-bottom: -1.6em !important;
+}
+html.jelly5-thor .card:focus .cardScalable::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--j5-radius);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 45%);
+    pointer-events: none;
+}
+html.jelly5-thor .cardText {
+    color: var(--j5-text2);
+    font-weight: 600;
+}
+html.jelly5-thor .card:focus .cardText-first,
+html.jelly5-thor .card:focus .cardText {
+    color: var(--j5-text) !important;
+}
+html.jelly5-thor .defaultCardBackground1,
+html.jelly5-thor .defaultCardBackground2,
+html.jelly5-thor .defaultCardBackground3,
+html.jelly5-thor .defaultCardBackground4,
+html.jelly5-thor .defaultCardBackground5 {
+    background: linear-gradient(160deg, #23232b, #121217) !important;
+}
+html.jelly5-thor .itemProgressBarForeground {
+    background-color: #fff !important;
+}
+html.jelly5-thor .itemProgressBar {
+    background: rgba(255, 255, 255, 0.28) !important;
+    border-radius: 3px;
+    overflow: hidden;
+}
+html.jelly5-thor .countIndicator,
+html.jelly5-thor .playedIndicator {
+    background: var(--j5-sheen), rgba(16, 16, 20, 0.6) !important;
+    box-shadow: var(--j5-rim);
+    backdrop-filter: blur(8px);
+}
+
+/* ---- Buttons: glass, brightening on focus instead of growing ---- */
+html.jelly5-thor .emby-button.raised,
+html.jelly5-thor .button-submit,
+html.jelly5-thor .button-cancel,
+html.jelly5-thor .detailButton,
+html.jelly5-thor .btnPlay,
+html.jelly5-thor .fab {
+    color: var(--j5-text) !important;
+    background: var(--j5-sheen), rgba(255, 255, 255, 0.12) !important;
+    border-radius: var(--j5-radius) !important;
+    box-shadow: var(--j5-rim) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+html.jelly5-thor .emby-button.show-focus:focus,
+html.jelly5-thor .emby-button:focus,
+html.jelly5-thor .paper-icon-button-light.show-focus:focus {
+    transform: scale(1.04) !important;
+    color: #fff !important;
+    background: var(--j5-sheen), rgba(255, 255, 255, 0.30) !important;
+    box-shadow: var(--j5-rim-lit), 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+}
+html.jelly5-thor .paper-icon-button-light {
+    border-radius: 999px;
+}
+
+/* ---- Lists, menus and dialogs: frosted panels ---- */
+html.jelly5-thor .dialog,
+html.jelly5-thor .actionSheet,
+html.jelly5-thor .focuscontainer.dialog,
+html.jelly5-thor .formDialog {
+    background: var(--j5-sheen), var(--j5-glass-solid) !important;
+    backdrop-filter: blur(30px) saturate(1.4);
+    -webkit-backdrop-filter: blur(30px) saturate(1.4);
+    border-radius: 22px !important;
+    box-shadow: var(--j5-rim), 0 30px 80px rgba(0, 0, 0, 0.55) !important;
+    color: var(--j5-text);
+}
+html.jelly5-thor .dialogContainer .dialog.dialog-fullscreen,
+html.jelly5-thor .dialog-fullscreen-lowres {
+    border-radius: 0 !important;
+}
+html.jelly5-thor .formDialogHeader,
+html.jelly5-thor .formDialogFooter {
+    background: transparent !important;
+}
+html.jelly5-thor .listItem,
+html.jelly5-thor .actionSheetMenuItem,
+html.jelly5-thor .navMenuOption {
+    border-radius: 12px;
+    transition: background 140ms var(--j5-ease);
+}
+html.jelly5-thor .listItem:focus,
+html.jelly5-thor .listItem-focusscale:focus,
+html.jelly5-thor .actionSheetMenuItem:focus,
+html.jelly5-thor .navMenuOption:focus {
+    transform: none !important;
+    background: var(--j5-sheen), rgba(255, 255, 255, 0.16) !important;
+    box-shadow: var(--j5-rim-lit);
+}
+html.jelly5-thor .mainDrawer {
+    background: var(--j5-sheen), var(--j5-glass-solid) !important;
+    backdrop-filter: blur(30px);
+}
+
+/* ---- Inputs ---- */
+html.jelly5-thor .emby-input,
+html.jelly5-thor .emby-select,
+html.jelly5-thor .emby-textarea,
+html.jelly5-thor .searchfields-icon + .emby-input {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: var(--j5-rim);
+    color: var(--j5-text) !important;
+}
+html.jelly5-thor .emby-input:focus,
+html.jelly5-thor .emby-select:focus,
+html.jelly5-thor .emby-textarea:focus {
+    box-shadow: var(--j5-rim-lit), 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+
+/* ---- A-Z picker: small glass column ---- */
+html.jelly5-thor .alphaPicker-vertical {
+    padding: 0.3em 0.1em;
+    border-radius: 999px;
+    background: var(--j5-sheen), var(--j5-glass);
+    box-shadow: var(--j5-rim);
+}
+html.jelly5-thor .alphaPickerButton {
+    color: var(--j5-text3) !important;
+    border-radius: 999px !important;
+}
+html.jelly5-thor .alphaPickerButton-selected,
+html.jelly5-thor .alphaPickerButton:focus {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.22) !important;
+}
+
+/* ---- Detail page ---- */
+html.jelly5-thor .detailRibbon,
+html.jelly5-thor .detailPagePrimaryContainer {
+    background: transparent !important;
+}
+html.jelly5-thor .detailPageContent .itemName,
+html.jelly5-thor .itemName.infoText {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+html.jelly5-thor .mediaInfoItem {
+    color: var(--j5-text2);
+}
+html.jelly5-thor .starRatingContainer .starIcon,
+html.jelly5-thor .mediaInfoCriticRating {
+    color: #f5c518;
+}
+
+/* ---- Scrollbars off (controller first) ---- */
+html.jelly5-thor ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
