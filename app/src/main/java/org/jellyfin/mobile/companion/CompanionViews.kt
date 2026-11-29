@@ -185,7 +185,7 @@ class CompanionPreviewView(context: Context) : View(context) {
         }
 
         val help = Glass.text(w * 0.026f, Glass.TEXT3, bold = false)
-        c.drawText("○ close   □ delete   △ space   R2 shift   L2 #+=   L1/R1 move", pad, h * 0.93f, help)
+        c.drawText("A close   Y delete   X space   ZR shift   ZL #+=   L/R move", pad, h * 0.93f, help)
     }
 
     private companion object {

@@ -139,12 +139,12 @@
         letter(dir) {
             step('.alphaPicker .alphaPickerButton', 'alphaPickerButton-selected', dir);
         },
-        /* △ */
+        /* X */
         search() {
             if (clickAndFocus(firstShown('.headerSearchButton'))) return;
             location.hash = '#/search';
         },
-        /* □ */
+        /* Y */
         sortFilter() {
             clickAndFocus(firstShown('.btnSort') || firstShown('.btnFilter') || firstShown('.btnSortOrder'));
         },

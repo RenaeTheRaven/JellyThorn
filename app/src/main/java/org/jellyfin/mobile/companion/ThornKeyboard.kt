@@ -251,7 +251,7 @@ class ThornKeyboardView(context: Context) : View(context) {
     private var touchIndex = -1
     private var repeating = false
 
-    // the character bubble: while a finger is down, or briefly after a controller ✕
+    // the character bubble: while a finger is down, or briefly after a controller B
     private var bubbleRow = -1
     private var bubbleIndex = -1
     private var bubbleUntil = 0L
@@ -347,10 +347,10 @@ class ThornKeyboardView(context: Context) : View(context) {
         Glass.pane(c, face, radius, if (isText) TEXT_KEY_TINT else FUNCTION_KEY_TINT, brightness)
         when (kind) {
             is KeyKind.Text -> caption(c, face, board.typed(kind).toString(), null)
-            KeyKind.Space -> caption(c, face, "space", "△")
-            KeyKind.Shift -> caption(c, face, if (board.shift == KeyBoardModel.ShiftState.CAPS) "CAPS" else "Shift", "R2")
-            KeyKind.Symbols -> caption(c, face, if (board.symbolsShown) "abc" else "#+=", "L2")
-            KeyKind.Done -> caption(c, face, enterWord, "OPT")
+            KeyKind.Space -> caption(c, face, "space", "X")
+            KeyKind.Shift -> caption(c, face, if (board.shift == KeyBoardModel.ShiftState.CAPS) "CAPS" else "Shift", "ZR")
+            KeyKind.Symbols -> caption(c, face, if (board.symbolsShown) "abc" else "#+=", "ZL")
+            KeyKind.Done -> caption(c, face, enterWord, "+")
             KeyKind.Tab -> caption(c, face, "Tab", null)
             is KeyKind.Cursor -> caption(c, face, if (kind.dir == CompanionKeys.Dir.LEFT) "◀" else "▶", null)
             KeyKind.Delete -> deleteCap(c, face)
@@ -373,14 +373,14 @@ class ThornKeyboardView(context: Context) : View(context) {
         c.drawText(text, x, r.centerY() - (paint.ascent() + paint.descent()) / 2f, paint)
     }
 
-    /** the delete key: □ and a backspace arrow outline */
+    /** the delete key: Y and a backspace arrow outline */
     private fun deleteCap(c: Canvas, r: RectF) {
         val badgeSize = r.height() * BADGE
         val glyphH = r.height() * 0.34f
         val glyphW = glyphH * 1.55f
-        val badgeW = Glass.badgeWidth("□", badgeSize) + r.height() * 0.1f
+        val badgeW = Glass.badgeWidth("Y", badgeSize) + r.height() * 0.1f
         val left = r.centerX() - (badgeW + glyphW) / 2f
-        Glass.badge(c, "□", left + Glass.badgeWidth("□", badgeSize) / 2f, r.centerY(), badgeSize)
+        Glass.badge(c, "Y", left + Glass.badgeWidth("Y", badgeSize) / 2f, r.centerY(), badgeSize)
         val gx = left + badgeW
         val cy = r.centerY()
         val pen = Paint(Paint.ANTI_ALIAS_FLAG).apply {

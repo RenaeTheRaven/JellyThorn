@@ -569,10 +569,10 @@ class PlayerFragment : Fragment(), BackPressInterceptor, GamepadKeyHandler {
 
     /**
      * Jelly5's player controls:
-     * ✕ play/pause (with the controls up: press the focused button; on "Skip intro": skip),
-     * ○ hide the controls, then leave, D-pad shows the controls and left/right seeks 10 s,
+     * B play/pause (with the controls up: press the focused button; on "Skip intro": skip),
+     * A hide the controls, then leave, D-pad shows the controls and left/right seeks 10 s,
      * L1/R1 previous/next chapter, L2/R2 rewind/fast forward (faster while held),
-     * □ audio, △ subtitles, Options/Share the controls, L3 playback info.
+     * Y audio, X subtitles, Options/Share the controls, L3 playback info.
      */
     @Suppress("CyclomaticComplexMethod", "LongMethod", "ReturnCount")
     override fun onGamepadKeyEvent(event: KeyEvent): Boolean {
@@ -585,7 +585,7 @@ class PlayerFragment : Fragment(), BackPressInterceptor, GamepadKeyHandler {
         if (event.action != KeyEvent.ACTION_DOWN) return false
         val firstDown = event.repeatCount == 0
 
-        // Locked screen: ✕ unlocks, ○ still leaves, the rest just shows the unlock button
+        // Locked screen: B unlocks, A still leaves, the rest just shows the unlock button
         if (playerLockScreenHelper.isLocked) {
             when (keyCode) {
                 KeyEvent.KEYCODE_BUTTON_B -> return false

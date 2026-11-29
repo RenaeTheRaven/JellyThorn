@@ -195,8 +195,8 @@ class WebViewFragment :
     }
 
     /**
-     * Jelly5 controls for the web UI (TV layout): D-pad moves, ✕ selects, ○ goes back,
-     * L1/R1 switch tabs, L2/R2 jump letters, △ search, □ sort and filter, Options the title's menu.
+     * Jelly5 controls for the web UI (TV layout): D-pad moves, B selects, A goes back,
+     * L1/R1 switch tabs, L2/R2 jump letters, X search, Y sort and filter, Options the title's menu.
      * Keys reach jellyfin-web as a plain keyboard, so its own keyboard navigation does the work.
      */
     override fun onGamepadKeyEvent(event: KeyEvent): Boolean {
@@ -206,7 +206,7 @@ class WebViewFragment :
         val firstDown = down && event.repeatCount == 0
 
         // The bottom-screen keyboard takes the controller while it's up;
-        // closed over a focused text box, ✕ brings it back.
+        // closed over a focused text box, B brings it back.
         bottomKeyboard?.let { keyboard ->
             if (keyboard.isOpen) return keyboard.onGamepadKey(event)
             val select = event.keyCode == KeyEvent.KEYCODE_BUTTON_A || event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER

@@ -41,7 +41,7 @@ class NativeTextKeyboard(activity: Activity) {
 
     fun valueChanged(value: String, caret: Int = -1) = keyboard.updateValue(value, caret)
 
-    /** Hide the keyboard; the box keeps focus and ✕ brings it back. */
+    /** Hide the keyboard; the box keeps focus and B brings it back. */
     fun close() = keyboard.close()
 
     fun release() {
@@ -49,7 +49,7 @@ class NativeTextKeyboard(activity: Activity) {
         keyboard.release()
     }
 
-    /** Controller keys: the keyboard's while it is up, and ✕ on a focused box opens it again. */
+    /** Controller keys: the keyboard's while it is up, and B on a focused box opens it again. */
     fun onGamepadKey(event: KeyEvent): Boolean {
         if (event.keyCode == reopenKey) {
             if (event.action == KeyEvent.ACTION_UP) reopenKey = -1

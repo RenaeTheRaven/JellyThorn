@@ -31,19 +31,19 @@ features need a second display.
 
 ## Controls
 
-Buttons are named by their PlayStation position (✕ = bottom, ○ = right, □ = left, △ = top), so the Thor's pad
-and a PS4/PS5 pad behave the same. The left stick works as a D-pad.
+Buttons use Nintendo-style names by position (B = bottom, A = right, Y = left, X = top), and a PS4/PS5 pad
+works the same way (✕ = B, ○ = A, □ = Y, △ = X). The left stick works as a D-pad.
 
 | | Library | Video player | Keyboard |
 |---|---|---|---|
 | D-pad | move | ←/→ seek 10 s, ↑/↓ controls | move |
-| ✕ | select | play / pause, Skip intro | type key |
-| ○ | back | hide controls, then back | close |
-| □ | sort / filter | audio track | delete |
-| △ | search | subtitles | space |
-| L1 / R1 | previous / next tab | previous / next chapter | move text cursor |
-| L2 / R2 | A–Z jump | seek (hold to speed up) | symbols / shift |
-| Options | item menu | show / hide controls | enter |
+| B | select | play / pause, Skip intro | type key |
+| A | back | hide controls, then back | close |
+| Y | sort / filter | audio track | delete |
+| X | search | subtitles | space |
+| L / R | previous / next tab | previous / next chapter | move text cursor |
+| ZL / ZR | A–Z jump | seek (hold to speed up) | symbols / shift |
+| + | item menu | show / hide controls | enter |
 
 ## Building
 
